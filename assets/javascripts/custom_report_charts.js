@@ -99,7 +99,7 @@ jQuery(document).ready(function($){
               var chart = nv.models.discreteBarChart()
                   .x(function(d) { return d.label })
                   .y(function(d) { return d.value })
-                  .staggerLabels(true)
+                  .margin({top: 30, right: 20, bottom: 120, left: 60})
                   .tooltips(false)
                   .showValues(true);
 
@@ -107,6 +107,13 @@ jQuery(document).ready(function($){
                   .transition()
                   .duration(500)
                   .call(chart);
+
+              // rotate x-axis labels for better readability
+              svg.selectAll('.nv-x.nv-axis text')
+                  .attr('transform', function(d, i) {
+                    return 'translate(-10, 10) rotate(-45 0,0)';
+                  })
+                  .style('text-anchor', 'end');
 
               nv.utils.windowResize(chart.update);
 
