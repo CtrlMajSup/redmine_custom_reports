@@ -672,5 +672,5 @@ svg .title {
 }
 
 .nv-label rect {
-  fill: white;
+  fill: rgba(255, 255, 255, 0.5) !important;
 }
