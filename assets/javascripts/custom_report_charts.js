@@ -71,6 +71,15 @@ jQuery(document).ready(function($){
 
           case "horizontal_bar":
             nv.addGraph(function() {
+              // Calculate dynamic height based on number of items
+              // Increase by 50% for more vertical spacing
+              var itemCount = data[0] ? data[0].values.length : 10;
+              var baseHeight = 14; // base height per item
+              var increasedHeight = baseHeight * 1.5; // 50% increase
+              var chartHeight = itemCount * increasedHeight + 100; // add padding
+              // Set the chart container height
+              svg.style('height', chartHeight + 'px');
+
               var chart = nv.models.multiBarHorizontalChart()
                   .x(function(d) { return d.label })
                   .y(function(d) { return d.value })
