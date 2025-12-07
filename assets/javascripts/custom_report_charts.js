@@ -71,6 +71,15 @@ jQuery(document).ready(function($){
 
           case "horizontal_bar":
             nv.addGraph(function() {
+              // Calculate dynamic height based on number of items
+              // Increase by 50% for more vertical spacing
+              var itemCount = data[0] ? data[0].values.length : 10;
+              var baseHeight = 14; // base height per item
+              var increasedHeight = baseHeight * 1.5; // 50% increase
+              var chartHeight = itemCount * increasedHeight + 100; // add padding
+              // Set the chart container height
+              svg.style('height', chartHeight + 'px');
+
               var chart = nv.models.multiBarHorizontalChart()
                   .x(function(d) { return d.label })
                   .y(function(d) { return d.value })
@@ -99,7 +108,7 @@ jQuery(document).ready(function($){
               var chart = nv.models.discreteBarChart()
                   .x(function(d) { return d.label })
                   .y(function(d) { return d.value })
-                  .staggerLabels(true)
+                  .margin({top: 30, right: 20, bottom: 120, left: 60})
                   .tooltips(false)
                   .showValues(true);
 
@@ -107,6 +116,13 @@ jQuery(document).ready(function($){
                   .transition()
                   .duration(500)
                   .call(chart);
+
+              // rotate x-axis labels for better readability
+              svg.selectAll('.nv-x.nv-axis text')
+                  .attr('transform', function(d, i) {
+                    return 'translate(-10, 10) rotate(-45 0,0)';
+                  })
+                  .style('text-anchor', 'end');
 
               nv.utils.windowResize(chart.update);
 

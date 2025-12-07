@@ -1,5 +1,4 @@
 class CustomReportSeries < ActiveRecord::Base
-  unloadable
 
   serialize :filters
 

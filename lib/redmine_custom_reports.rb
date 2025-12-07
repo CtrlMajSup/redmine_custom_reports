@@ -10,8 +10,8 @@ module RedmineCustomReports
     require_dependency 'custom_reports_controller'
 
     # Check that patches applied on every request
-    load 'redmine_custom_reports/project_patch.rb'
-    load 'redmine_custom_reports/user_patch.rb'
+    require_dependency 'redmine_custom_reports/project_patch'
+    require_dependency 'redmine_custom_reports/user_patch'
 
   end
 end

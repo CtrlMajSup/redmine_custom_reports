@@ -1,7 +1,6 @@
 ISSUE_QUERY_CLASS = Redmine::VERSION.to_s >= '2.3.0' ? IssueQuery : Query
 
 class QueryExt < ISSUE_QUERY_CLASS
-  unloadable
 
   def initialize(*args)
     super

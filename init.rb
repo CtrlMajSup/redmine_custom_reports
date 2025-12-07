@@ -19,3 +19,9 @@ Redmine::Plugin.register :redmine_custom_reports do
        param:  :project_id,
        before: :settings
 end
+
+# For Redmine < 5.1 (classic autoloading), require the plugin manually
+# For Redmine >= 5.1 (Zeitwerk), autoloading handles this automatically
+if Redmine::VERSION::MAJOR < 5 || (Redmine::VERSION::MAJOR == 5 && Redmine::VERSION::MINOR < 1)
+  require 'redmine_custom_reports'
+end

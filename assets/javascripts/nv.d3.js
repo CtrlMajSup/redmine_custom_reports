@@ -11051,7 +11051,8 @@ nv.models.undevPieChart = function() {
         .selectAll("input.nv-toggle-hints").data([0]).enter()
           .insert("input")
             .attr("class", "nv-toggle-hints")
-            .attr("type", "checkbox");
+            .attr("type", "checkbox")
+            .property("checked", true);
 
       toggleHintCheckBox.on("change", function() {
         d3.select(this.parentNode.parentNode).selectAll('.nv-hint')
@@ -11306,7 +11307,7 @@ nv.models.undevPieChart = function() {
             // hint value
             hintGroup.append("text")
               .attr("class", "nv-hint-value")
-              .attr("dy", -hintValueHeight)
+              .attr("dy", -hintValueHeight + (radius * 0.10))
               .style("font-size", hintValueHeight + "px")
               .style("fill", "black")
               .style("text-anchor", "middle") //center the text on it's origin
@@ -11321,6 +11322,10 @@ nv.models.undevPieChart = function() {
               .style("text-anchor", "middle") //center the text on it's origin
               .text((d.data.value * 100 / sumY).toFixed(2) + "%");
           });
+
+          // Set initial state to show all hints (matching the checked checkbox)
+          container.selectAll('.nv-hint')
+            .classed('always-visible', true);
 
         }
 
